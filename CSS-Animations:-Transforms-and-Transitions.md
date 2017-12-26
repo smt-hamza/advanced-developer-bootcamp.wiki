@@ -477,11 +477,17 @@ transition-timing-function, what's the acceleration curve for the transition?
 
 [MDN transition](https://developer.mozilla.org/en-US/docs/Web/CSS/transition)
 
-`transition: background 1.5s ease-in 1;
+`transition: background 1.5s ease-in 1s;`
 * background: transition-property
 * 1.5s: transition-duration
 * ease-in: transition-timing-function
-* 1: transition-delay
+* 1s: transition-delay
+
+Adding multiple transition for different properties, 
+
+`transition: background 1.5s ease-in 1s, 
+              background-color 0.5s linear;`
+
 
 ```html
 <p class="box">BORING</p>
