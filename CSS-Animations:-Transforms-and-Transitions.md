@@ -26,7 +26,7 @@ We will be examining the following in more detail,
 * active 
 * focus
 
-## pseudo-class Hover
+### pseudo-class Hover
 
 Trigger by a user mousing over -> `:hover `
 
@@ -36,7 +36,7 @@ div:hover {
 }
 ```
 
-## pseudo-class Focus
+### pseudo-class Focus
 
 Triggers when an element "receives focus" `:focus`
 
@@ -46,7 +46,7 @@ input:focus {
 }
 ```
 
-## pseudo-class Active
+### pseudo-class Active
 
 Triggers when an element is "being activated by user". 
 When the element performs an action, that is what meant by being
@@ -116,6 +116,7 @@ h1 {
   letter-spacing: 2px;
   padding: 25px 80px;
   margin: 0 auto;
+  /*first is the x offset and the second is the y-offset, third is the color*/
   box-shadow: 0 6px #efa424;
   border-radius: 20px;
 }
@@ -125,6 +126,7 @@ h1 {
   top: 2px;
 }
 
+/*When clicking on the button and keeping it clicked, it looks like it is being pressed in.*/
 .btn:active {
   box-shadow: 0 0 #efa424;
   top: 6px;
@@ -132,9 +134,106 @@ h1 {
 
 ```
 
+## CSS Transform
 
+Transform lets you manipulate the coordinate space of the 
+CSS visual formatting model. Lets you 
+* move, 
+* warp, 
+* rotate and 
+* scale elements. 
 
+[Transform documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform?v=control)
 
+### Translation
 
+Move something around
 
+* transform: translateX(arg)
+* transform: translateY(arg)
+* transform: translate(argA, argB)
 
+```css
+div{
+ transform: translateX(100px);
+}
+```
+**After translating an element any subsequent transforms won't be on the new value of the element after the transformation but on the original x and y coordinates**
+
+!! That is the reason that transformation is used when it is triggered not as default on a page, 
+because the page doesn't remember the state of the new position of the element but only the original before the
+transformation took place.
+The best way of doing this, is position something on the page where you want it, when it loads and then a trigger a transform to transform it. 
+
+### Exercise Translation
+
+```html
+<p></p>
+<p class="move-right"></p>
+<p></p>
+<p class="move-down"></p>
+
+```
+
+```css
+/* #3498db; */
+/* #f1c40f */
+
+p { 
+  width: 50px;
+  height: 50px;
+  background-color: #1abc9c;
+}
+
+p.move-right {
+  background-color: #3498db;
+  transform: translateX(100px);
+}
+
+p.move-down {
+  background-color: #f1c40f;
+  transform: translateY(20px);
+}
+
+p:hover {
+  transform: translate(20px, 20px);
+ /***After translating an element any subsequent transforms won't be on the new value of the element after the transformation but on the original x and y coordinates***/
+}
+```
+
+## Scale
+
+[Scale documenatation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/scale)
+[Transform-Origin documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin)
+
+Scaling, alter the size of an element
+
+```css
+div{
+ transform: scale(2);
+ /* doubles the size of divs */
+}
+```
+
+### Exercise Scale
+
+```html
+<p>Hello</p>
+<p class="transformed">Hello</p>
+```
+
+```css
+p { 
+  width: 50px;
+  height: 50px;
+  background-color: #1abc9c;
+  color: #ecf0f1;
+  border: 2px solid #2c3e50;
+}
+
+.transformed {
+  background-color: #3498db;
+  transform: scale(2);
+  transform-origin: 0 0;
+}
+```
