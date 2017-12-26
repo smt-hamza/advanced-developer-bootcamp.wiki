@@ -324,7 +324,7 @@ Transitions allow us to control animation speed when changing CSS properties.
 
 _double the size of this **div over 3 seconds**_
 
-4 transition properties
+### 4 transition properties
 * transition-duration
 * transition-property
 * transition-timing-function
@@ -424,8 +424,8 @@ transition-property, what properties should be transitioned?
 ```
 ## Transition-Timing-Function and Transition-Delay
 
-[transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function)
-[transition-delay](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-delay)
+[MDN transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function)
+[MDN transition-delay](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-delay)
 [Easings functions cheatsheet](http://easings.net/)
 [CSS Easing animation tool](https://matthewlein.com/tools/ceaser)
 [Cubic-bezier](http://cubic-bezier.com/#.17,.67,.83,.67)
@@ -465,6 +465,43 @@ transition-timing-function, what's the acceleration curve for the transition?
   transition-property: transform;
   transition-duration: 2s;
   transition-timing-function: cubic-bezier(0.050, 0.005, 0.000, 0.870); 
+}
+
+.box:hover {
+  transform: translateX(300px);
+  background-color: teal;
+}
+```
+
+## Transition shorthand
+
+[MDN transition](https://developer.mozilla.org/en-US/docs/Web/CSS/transition)
+
+`transition: background 1.5s ease-in 1;
+* background: transition-property
+* 1.5s: transition-duration
+* ease-in: transition-timing-function
+* 1: transition-delay
+
+```html
+<p class="box">BORING</p>
+<p class="animated box">ANIMATED</p>
+```
+
+```css
+.box {
+  background: #9b59b6;
+  height: 100px;
+  width: 100px;
+  line-height:100px;
+  text-align: center;
+  color: white;
+  font-size: 17px;
+  border-radius: 20px;
+}
+
+.animated{
+  transition: transform 2s ease-out 1s, background-color 0.5s linear;
 }
 
 .box:hover {
