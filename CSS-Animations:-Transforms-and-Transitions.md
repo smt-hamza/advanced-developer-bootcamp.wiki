@@ -488,6 +488,7 @@ Adding multiple transition for different properties,
 `transition: background 1.5s ease-in 1s, 
               background-color 0.5s linear;`
 
+### Example 
 
 ```html
 <p class="box">BORING</p>
@@ -515,3 +516,17 @@ Adding multiple transition for different properties,
   background-color: teal;
 }
 ```
+
+## CSS Animation Performance
+
+[High performance animations](https://www.html5rocks.com/en/tutorials/speed/high-performance-animations/)
+
+* What can be transitioned?
+ very long list!!!
+* What should be transitioned? What performs best? Try to stick to these for performance.
+ * `transform: translate();`
+ * `transform: scale();`
+ * `transform: rotate();`
+ *  `opacity`
+  
+
