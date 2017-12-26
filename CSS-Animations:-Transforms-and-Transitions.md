@@ -59,7 +59,7 @@ button: active {
 }
 ```
 
-### Exercise solution
+### Example
 
 ```html
 <h3>Using only CSS...</h3>
@@ -81,7 +81,7 @@ button: active {
 }
 ```
 
-### Building an animated button
+### Example
 
 ```html
 <link href="https://fonts.googleapis.com/css?family=Lato:300,400" rel="stylesheet">
@@ -165,7 +165,7 @@ because the page doesn't remember the state of the new position of the element b
 transformation took place.
 The best way of doing this, is position something on the page where you want it, when it loads and then a trigger a transform to transform it. 
 
-### Exercise Translation
+### Example
 
 ```html
 <p></p>
@@ -219,7 +219,7 @@ div{
 }
 ```
 
-### Exercise Scale
+### Example
 
 ```html
 <p>Hello</p>
@@ -279,7 +279,7 @@ div{
 ```
 
 
-### Rotate Exercise
+### Example
 
 ```html
 <p>Hello</p>
@@ -311,3 +311,115 @@ the last transform will override the previous ones.
 
 [MDN Vendor Prefixes](https://developer.mozilla.org/en-US/docs/Glossary/Vendor_Prefix)
 [COOL!!! CSS AUTOPREFIXER](https://autoprefixer.github.io/)
+
+_They clutter demo code - so use only in production code, use autoprefixer_
+
+## Transitions Basics
+
+[MDN CSS Transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Transitions/Using_CSS_transitions)
+
+Translating, scaling, rotating is cool but it's not animation!
+
+Transitions allow us to control animation speed when changing CSS properties. 
+
+_double the size of this **div over 3 seconds**_
+
+4 transition properties
+* transition-duration
+* transition-property
+* transition-timing-function
+* transition-delay
+
+### Example
+
+```html
+<p class="box">NO TRANSITION</p>
+<p class="animated box">TRANSITION</p>
+<p class="crazy box">CRAZINESS</p>
+```
+
+```css
+.box {
+  background: #9b59b6;
+  height: 200px;
+  width: 200px;
+  line-height:200px;
+  text-align: center;
+  color: white;
+  font-size: 20px;
+}
+
+.animated {
+  transition-property: background;
+  transition-duration: 1s;
+  transition-timing-function: linear;
+}
+
+.box:hover {
+  background: #e74c3c;
+}
+
+.crazy {
+  transition: transform 3s 1s, background 1s 1s;
+}
+
+.crazy:hover {
+  transform: rotate(720deg) scale(0.5);
+  background: #e67e22;
+  border-radius: 100px;
+}
+```
+
+## Transition-Duration and Transition-Property
+
+[MDN Transition-Duration](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-duration)
+[MDN Transition-Property](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-property)
+
+transition-duration, how long should the transition last? 
+
+* `transition-duration: 1s;`
+* `transition-duration: 0.5s;`
+* `transition-duration: 3s, 1s;`
+
+transition-property, what properties should be transitioned? 
+
+* `transition-property: background;`
+* `transition-property: opacity;`
+* `transition-property: transform;`
+* `transition-property: all;`
+* `transition-property: color, opacity;`
+
+### Example
+
+```html
+<p class="box">BORING</p>
+<p class="animated box">ANIMATED</p>
+
+```
+
+```css
+.box {
+  background: #9b59b6;
+  height: 100px;
+  width: 100px;
+  line-height:100px;
+  text-align: center;
+  color: white;
+  font-size: 17px;
+  border-radius: 20px;
+}
+
+.animated {
+  transition-property: background, border-radius;
+  transition-duration: 5s, 1s;
+  /*The first duration is for background and the second duration is for border-radius*/
+}
+
+.box:hover {
+  background: #e74c3c;
+  transform-origin: top left;
+  transform:scale(2);
+  border-radius: 50px;
+}
+```
+
