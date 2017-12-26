@@ -18,7 +18,7 @@ selector:pseudo-class {
 
 ```
 
-[Pseudoclasses](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
+[MDN Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 
 We will be examining the following in more detail, 
 
@@ -143,15 +143,15 @@ CSS visual formatting model. Lets you
 * rotate and 
 * scale elements. 
 
-[Transform documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform?v=control)
+[MDN Transform() documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform?v=control)
 
 ### Translation
 
 Move something around
 
-* transform: translateX(arg)
-* transform: translateY(arg)
-* transform: translate(argA, argB)
+* `transform: translateX(arg)` - horizontal movement
+* `transform: translateY(arg)` - vertical movement
+* `transform: translate(argA, argB)`
 
 ```css
 div{
@@ -203,10 +203,14 @@ p:hover {
 
 ## Scale
 
-[Scale documenatation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/scale)
+[MDN Scale() documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/scale)
 [Transform-Origin documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin)
 
 Scaling, alter the size of an element
+
+* `transform: scaleX(arg)` - stretching horizontally
+* `transform: scaleY(arg)` - stretching vertically
+* `transform: scale(arg)` or `transform: scale(argA, argB)` 
 
 ```css
 div{
@@ -235,5 +239,75 @@ p {
   background-color: #3498db;
   transform: scale(2);
   transform-origin: 0 0;
+
+  /*
+    Where the origin of the transformation is happening., standard is the from the middle of the element evenly, 
+    now it scales  2x, whilst remaining with the same origin top, left origin, 
+    origin: 0 0, sets the origin to the top left instead of the standard which is in the middle. 
+  */
+
+
+  /*
+     transform-origin: left; 
+     which keeps the y origin in the center, but the x-origin will be made to transform 
+     from the left, keeping the left fixed and growing from there.
+  */
+
+  /*
+     transform-origin: left top; = transform-origin: 0 0;
+     transform-origin: left bottom; 
+     
+     transform-origin: right top;  
+     => scales to the left where right side is fixed, scales to the bottom where the top is fixed.
+
+     transform-origin: right bottom; 
+     transform-origin: center;  => default - scale from the center
+  */
 }
 ```
+## Rotate
+
+[MDN Rotate() documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/rotate)
+[Angle types](https://developer.mozilla.org/en-US/docs/Web/CSS/angle)
+
+Rotations using CSS to rotate things
+
+```css
+div{
+ transform: rotate(45deg)
+}
+```
+
+
+### Rotate Exercise
+
+```html
+<p>Hello</p>
+<p class="transformed">Hello</p>
+```
+
+```css
+p { 
+  width: 50px;
+  height: 50px;
+  background-color: #e74c3c;
+  color: #ecf0f1;
+  border: 2px solid #2c3e50;
+}
+
+.transformed {
+  background-color: #9b59b6;
+  transform: rotate(90deg);
+  /*Choosing the point around which to rotate the element on*/
+  transform-origin: top left;
+}
+```
+
+_Note: To add multiple transforms, you must add them inline, otherwise
+the last transform will override the previous ones. 
+ transform: rotate(90deg) scale(0.5)_
+
+## Vendor Prefixes 
+
+[MDN Vendor Prefixes](https://developer.mozilla.org/en-US/docs/Glossary/Vendor_Prefix)
+[COOL!!! CSS AUTOPREFIXER](https://autoprefixer.github.io/)
