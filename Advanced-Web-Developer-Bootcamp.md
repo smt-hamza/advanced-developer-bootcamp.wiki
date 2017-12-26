@@ -109,5 +109,102 @@
   * Async Functions
   * Object Rest and Spread
 
+## D3 and the DOM
 
+* Use the JavaScript Library D3 to manipulate the DOM
+* Use D3 to add event listeners
+* Refactor an existing app, retrofit it with D3
+* Project: Notes App
+
+## D3 and Data
+
+* Use D3 to join DOM elements and data together
+* learn D3's General Update Pattern
+* Project: Visualise Character Frequencies in a string
+
+## SVG and D3
+
+* learn the basics of creating Scalable Vector Graphics
+* Work with Rectangle, Circle, Polygon, Text and Path Elements
+* Learn to combine SVG with D3
+* Project: refactor the character frequency App to use SVG
+
+## Intermediate D3
+
+* Find extreme values and scale data with D3
+* Create Scatterplots with D3
+* Create Histograms with D3
+* Create Pie Charts with D3
+
+## Advanced D3
+
+* Manage Asynchronous Code with D3
+* Add Tooltips to D3 Visualisations
+* Work with GeoJSON and TopoJSON
+* Create Map Visualisations 
+* Create Force-Directed Graphs
+
+## D3 Climate Dashboard
+
+* Create a beautiful data dashboard using real-world CO2 emissions data and D3
+
+## Intro to React & JSX
+
+* Compare front-end frameworks
+* Create your first component with React
+* Work with JSX
+* Render multiple components 
+
+## Create React App and Props
+
+* Learn about webpack and other build tools
+* Use create-react-app to get started quickly
+* Use props inside components
+* Build a recipe demo app
+
+## React and State
+
+* Learn the key React concept, State
+* Compare props and state
+* Work with React developer tools
+* Focus on React component architecture
+* A bunch of React exercises
+
+## The virtual DOM & React Events
+
+* Work with the React Virtual DOM
+* Handle Events with React
+* Work with Forms + React
+* Build a couple apps!
+
+## The component lifecycle
+
+* Learn the basics of the React Component
+* Lifecycle and associated methods
+* Make AJAX calls, using componentDidMount
+* Geography App
+
+## React & AUTH
+
+* Learn key authentication topics: JSON WEB TOKENS, hashing, cookies
+* Implement authentication on a NodeJS Server with bcrypt
+* Authentication vs. Authorisation 
+* Authenticate users from React
+* Start Warbler Project(Twitter clone)
+
+## React Router
+
+* Identify problems that React Router solves
+* Add React Router to your projects
+* Manage authentication with routing 
+* Continue work on Warbler
+
+## React & Redux 
+
+* Conceptual overview of Redux
+* Work with React-redux in your own projects
+* Cover key redux concepts like actions, reducers, and pure functions
+* Work with redux developer tools
+* Use the redux-thunk middleware
+* Finish Up Warbler
 
