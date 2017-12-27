@@ -55,6 +55,66 @@ p {
 }
 ```
 
+## Other CSS animation properties
+
+* All the usual suspects are here
+  * animation-name
+  * animation-duration
+  * animation-timing-function
+  * animation-delay
+* Other newer animation properties
+  * animation-iteration-count
+    * How many times should it repeat?
+    * `animation-iteration-count: 1;`
+    * `animation-iteration-count: 7;`
+    * `animation-iteration-count: infinite;`
+  * animation-fill-mode
+    * Specifies how an animation should apply styles before and after the animation
+    * animation-fill-mode: forwards;
+       * --> most used, element stays in end state instead of reverting back to start state
+    * animation-fill-mode: backwards;
+    * animation-fill-mode: both;
+    * animation-fill-mode: none;
+  * animation-direction
+    * animation-direction: forward;
+    * animation-direction: reverse;
+    * animation-direction: alternate;
+  * animation-play-state
+    * Specifies whether the animation is running or paused
+      * For example: if you place them under :hover, and specify paused it will pause(not restart!!) the animation
+    * animation-play-state: paused;
+    * animation-play-state: running;
+
+## Jiggle button example
+
+```html
+<p><a href="#" class="btn anim">I Jiggle</a></p>
+```
+
+```css
+.anim{
+  animation-name: jiggle;
+  animation-duration: 2s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+@keyframes jiggle {
+ 48%, 62% {
+  transform: scale(1.0, 1.0)
+ }
+ 50% {
+  transform: scale(1.1, 0.9)
+ }
+ 56%{
+  transform: scale(0.9, 1,1) translate(0, -5px)
+ }
+ 59%{
+  transform: scale(1.0, 1.0) translate(0, -3px)
+ }
+}
+```
+
 ## intro example
 
 ```html
