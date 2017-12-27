@@ -1,11 +1,11 @@
-## Animations with CSS
+# Animations with CSS
 
 links to cool articles:  
 * [Improve UX with animations](https://medium.com/bridge-collection/improve-the-payment-experience-with-animations-3d1b0a9b810e)
 
 Animations are easy, coming up with animations is the hard part! Conceptualising how things should move is the hard part. Here is where a design background comes in handy. 
 
-## Intro to Pseudo-classes
+# Intro to Pseudo-classes
 
 A CSS pseudo-class is a keyword added to a selector that specifies a special state of the selected element(s). 
 
@@ -26,7 +26,7 @@ We will be examining the following in more detail,
 * active 
 * focus
 
-### pseudo-class Hover
+## pseudo-class Hover
 
 Trigger by a user mousing over -> `:hover `
 
@@ -36,7 +36,7 @@ div:hover {
 }
 ```
 
-### pseudo-class Focus
+## pseudo-class Focus
 
 Triggers when an element "receives focus" `:focus`
 
@@ -46,7 +46,7 @@ input:focus {
 }
 ```
 
-### pseudo-class Active
+## pseudo-class Active
 
 Triggers when an element is "being activated by user". 
 When the element performs an action, that is what meant by being
@@ -134,7 +134,7 @@ h1 {
 
 ```
 
-## CSS Transform
+# CSS Transform
 
 Transform lets you manipulate the coordinate space of the 
 CSS visual formatting model. Lets you 
@@ -145,7 +145,7 @@ CSS visual formatting model. Lets you
 
 [MDN Transform() documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform?v=control)
 
-### Translation
+## Translation()
 
 Move something around
 
@@ -201,7 +201,7 @@ p:hover {
 }
 ```
 
-## Scale
+## Scale()
 
 [MDN Scale() documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/scale)
 [Transform-Origin documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin)
@@ -265,7 +265,7 @@ p {
   */
 }
 ```
-## Rotate
+## Rotate()
 
 [MDN Rotate() documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/rotate)
 [Angle types](https://developer.mozilla.org/en-US/docs/Web/CSS/angle)
@@ -314,7 +314,7 @@ the last transform will override the previous ones.
 
 _They clutter demo code - so use only in production code, use autoprefixer_
 
-## Transitions Basics
+# Transitions Basics
 
 [MDN CSS Transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Transitions/Using_CSS_transitions)
 
@@ -324,7 +324,7 @@ Transitions allow us to control animation speed when changing CSS properties.
 
 _double the size of this **div over 3 seconds**_
 
-### 4 transition properties
+**4 transition properties**
 * transition-duration
 * transition-property
 * transition-timing-function
@@ -442,7 +442,7 @@ transition-timing-function, what's the acceleration curve for the transition?
 * `transition-timing-function: linear;`
 * `transition-timing-function: cubic-bezier(0.950, 0.050, 0.795, 0.035);`
 
-## Example
+### Example
 
 ```html
 <p class="box">BORING</p>
@@ -529,4 +529,129 @@ Adding multiple transition for different properties,
  * `transform: rotate();`
  *  `opacity`
   
+## Example project - Building an animated gallery
 
+```html
+<h1>An Image Gallery</h1>
+
+<div class="container">
+  <div class="item red">
+    <img src="https://preview.ibb.co/gQbzQ5/colt_steele_firemarshall.jpg"/>
+    <i class="fa fa-camera"></i>
+  </div>
+
+  <div class="item blue">
+    <img src="http:i.imgur.com/AhCfhrF.jpg"/>
+    <i class="fa fa-paw"></i>
+  </div>
+
+  <div class="item green">
+    <img src="http://preview.ibb.co/kd9Esk/colt_steele_smugglerscave.jpg"/>
+    <i class="fa fa-cloud"></i>
+  </div>
+</div>
+```
+
+```css
+@import url(https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css);
+@import url('https://fonts.googleapis.com/css?family=Raleway:200');
+
+h1 {
+  text-align: center;
+  font-family: Raleway;
+  color: #34495e;
+}
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+div.item {
+  position: relative;
+  float: left;
+  overflow: hidden;
+  margin: 10px 1%;
+  min-width: 220px;
+  max-width: 310px;
+  width: 100%;
+  background: #000000;
+  text-align: center;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+}
+
+div.item * {
+  box-sizing: border-box;
+}
+
+div.item img {
+  max-width: 100%;
+  vertical-align: top;
+  height: 210px;
+}
+
+div.item i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  font-size: 34px;
+  color: #000000;
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  background: #ffffff;
+}
+
+div.item a {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  position: absolute;
+}
+
+div.item.blue {
+  background-color: #34495e;
+}
+div.item.blue i {
+  color: #34495e;
+}
+div.item.red {
+  background-color: #e74c3c;
+}
+div.item.red i {
+  color: #e74c3c;
+}
+
+div.item.green {
+  background-color: #16a085;
+}
+div.item.green i {
+  color: #16a085;
+}
+
+div.item:hover img {
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+/*Apply the transition to all the elements inside div with classname .item */
+div.item * {
+  transition: all .35s ease-in-out;
+}
+
+div.item i {
+  /*Initial translating to the middle*/
+  transform: translate(-50%, -50%) scale(0);
+  /*This will effect the icon when we stop hovering, how it leaves the screen*/
+  transition: transform 300ms 0ms cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+div.item:hover i {
+  /*translating the image to the middle, because of the transform property, every previous transform targeting 
+    this element will be overridden */
+  transform: translate(-50%, -50%) scale(1);
+  /*This only impacts when we hover, not when we leave*/
+  transition: transform 300ms 100ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+```
