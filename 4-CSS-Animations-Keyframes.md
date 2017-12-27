@@ -71,7 +71,9 @@ p {
   * animation-fill-mode
     * Specifies how an animation should apply styles before and after the animation
     * `animation-fill-mode: forwards;`
-       * --> most used, element stays in end state instead of reverting back to start state
+       * -->!!!! most used, element stays in end state instead of reverting back to start state!!
+       * Like fading in a title or something like that 
+       * 0% - opacity=0 and 100% opacity: 1 and remains there
     * `animation-fill-mode: backwards;`
     * `animation-fill-mode: both;`
     * `animation-fill-mode: none;`
