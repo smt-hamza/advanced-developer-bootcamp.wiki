@@ -39,7 +39,21 @@
   }
 }
 ```
-* 
+* step 2: apply the animation
+
+```css
+p {
+
+  /*The animation name must correspond to whatever keyframe it should respond to*/
+  animation-name: rainbowtext;
+  /*Notice it is called animation- and not transtition-*/
+  animation-duration: 5s;
+  animation-timing-function: linear;
+  animation-delay: 0s;
+  /*This is how many times the animation should run, excepts integers as values.*/
+  animation-iteration-count: infinite;
+}
+```
 
 ## intro example
 
