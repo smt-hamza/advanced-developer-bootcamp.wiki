@@ -95,7 +95,7 @@ p {
 
 **The first appearance of time is for the animation is duration whilst the second one is animation-delay**
 
-## Example: Jiggle button
+### Example: Jiggle button
 
 ```html
 <p><a href="#" class="btn anim">I Jiggle</a></p>
@@ -125,7 +125,7 @@ p {
 }
 ```
 
-## Example: intro
+### Example: intro
 
 ```html
 <p>HELLO!</p>
@@ -167,7 +167,7 @@ p {
   }
 }
 ```
-## Example: Walking cat
+### Example: Walking cat
 
 ```html
 <html>
@@ -303,7 +303,7 @@ html{
 }
 ```
 
-## Example: Working Clock
+### Example: Working Clock
 
 ```html
 <div id="watch">
@@ -645,7 +645,7 @@ ul { list-style:none; margin:0; padding:0 }
 }
 ```
 
-## Example: Rising and setting sun 
+### Example: Rising and setting sun 
 
 ```html
 <div class="sun"></div>
@@ -730,7 +730,7 @@ body {
 }
 ```
 
-## Example: Loading Icon
+### Example: Loading Icon
 
 ```html
 <div class="container">
@@ -826,7 +826,7 @@ h2 {
 }
 ```
 
-## Example: Other CSS Loaders
+### Example: Other CSS Loaders
 
 ```html
   <div class="container">
